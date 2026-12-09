@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prototype indépendant d'écran météo et enneigement pour Les Menuires.">
+<meta name="robots" content="noindex,nofollow">
+<title>Les Menuires — Météo & enneigement</title>
+<link rel="stylesheet" href="./assets/lesmenuires-demo.css?v=1">
+<style>html,body{margin:0;width:100%;height:100%;background:#ebedef;font-family:Arial,Helvetica,sans-serif}</style>
+<style id="lesmenuires-news-critical">
+/* Critical styles inline: the header stays usable even with a cached stylesheet. */
+#lesmenuiresDemo .vd-top{display:flex;align-items:center;gap:clamp(10px,1.4vw,24px);min-width:0;overflow:hidden}
+#lesmenuiresDemo .vd-logo,#lesmenuiresDemo .vd-clock{flex-shrink:0}
+#lesmenuiresDemo .vd-news{display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:100%;overflow:hidden;gap:12px;align-self:stretch;color:#242424;text-decoration:none}
+#lesmenuiresDemo .vd-news-label{flex:none;color:#123B71;font-size:clamp(12px,1vw,16px);font-weight:900;white-space:nowrap;border-right:2px solid #d5dadd;padding-right:12px}
+#lesmenuiresDemo .vd-news-viewport{display:block;flex:1 1 0;min-width:0;overflow:hidden;position:relative;white-space:nowrap}
+#lesmenuiresDemo .vd-news-track{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:vd-news-inline-scroll var(--news-duration,35s) linear infinite}
+#lesmenuiresDemo .vd-news-group{display:flex;align-items:center;flex:none;white-space:nowrap;font-size:clamp(16px,1.65vw,27px);font-weight:750;line-height:1.2}
+#lesmenuiresDemo .vd-news-group>span{display:inline-flex;align-items:center;gap:25px;padding-right:25px}
+#lesmenuiresDemo .vd-news-group>span::after{content:"";width:7px;height:7px;border-radius:50%;background:#123B71;flex:none}
+#lesmenuiresDemo .vd-news:hover .vd-news-track,#lesmenuiresDemo .vd-news:focus-within .vd-news-track{animation-play-state:paused}
+@keyframes vd-news-inline-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){
+ #lesmenuiresDemo .vd-top{flex-wrap:wrap;gap:8px 12px;padding:8px 12px}
+ #lesmenuiresDemo .vd-news{order:3;flex:1 0 100%;min-height:34px;gap:8px;border-top:1px solid #d5dadd;padding-top:5px}
+ #lesmenuiresDemo .vd-news-label{font-size:11px;padding-right:8px}
+ #lesmenuiresDemo .vd-news-group{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ #lesmenuiresDemo .vd-news-track{animation:none}
+ #lesmenuiresDemo .vd-news-viewport{overflow-x:auto;mask-image:none}
+ #lesmenuiresDemo .vd-news-group[aria-hidden="true"]{display:none}
+}
+
+/* Logo grand, aligné à gauche ; largeur naturelle pour libérer le bandeau. */
+#lesmenuiresDemo .vd-top{border-bottom-color:#E30620}
+#lesmenuiresDemo .vd-logo{flex:0 0 auto;width:auto;height:100%;min-height:0;max-height:100%;padding:0;overflow:visible;justify-content:flex-start}
+#lesmenuiresDemo .vd-logo img{display:block;width:auto;height:100%;max-width:clamp(150px,20vw,290px);max-height:100%;object-fit:contain;object-position:left center;transform:none}
+@media(min-width:901px){
+ #lesmenuiresDemo{grid-template-rows:clamp(78px,11.5vh,110px) clamp(68px,11vh,96px) minmax(0,1fr) clamp(66px,10vh,90px) 20px}
+ #lesmenuiresDemo .vd-top{padding:2px 12px 2px 12px;gap:7px}
+ #lesmenuiresDemo .vd-news{gap:7px}
+ #lesmenuiresDemo .vd-news-label{padding-right:7px}
+ #lesmenuiresDemo .vd-news-viewport{mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 8px),transparent)}
+}
+@media(max-width:900px){
+ #lesmenuiresDemo .vd-top{padding-left:12px}
+ #lesmenuiresDemo .vd-logo{height:85px;max-height:none}
+ #lesmenuiresDemo .vd-logo img{max-width:190px}
+}
+#lesmenuiresDemo .vd-sector-head{background:#123B71}
+#lesmenuiresDemo .vd-news-label{color:#123B71}
+#lesmenuiresDemo .vd-news-group>span::after{background:#E30620}
+#lesmenuiresDemo .vd-clock{position:relative;padding-left:34px}
+#lesmenuiresDemo .vd-lang{position:absolute;left:0;top:50%;transform:translateY(-50%);color:#123B71;text-decoration:none;font-size:12px;font-weight:900;border:1px solid #b9c9d6;border-radius:4px;padding:4px}
+#lesmenuiresDemo .vd-sector-head h2{font-size:clamp(15px,1.9vw,34px)}
+</style>
+</head>
+<body>
+<noscript>Activez JavaScript pour consulter les données météo.</noscript>
+<script type="module" src="./assets/lesmenuires-demo.js?v=1"></script>
+</body>
+</html>
